@@ -25,15 +25,15 @@ namespace DBProject
             myDAL objmyDAl = new myDAL();
 
             
-            string dID1 = (string)Session["dID"];
+            string dID1 = SessionHelper.GetValue<string>(Session, "dID");
 
             int dID = Convert.ToInt32(dID1);
 
 
-            int pID = (int)Session["idoriginal"];
+            int pID = SessionHelper.GetValue<int>(Session, "idoriginal");
 
 
-            string temp = (string)Session["freeSlot"];
+            string temp = SessionHelper.GetValue<string>(Session, "freeSlot");
 
             int freeSlot = Convert.ToInt32(temp);
 

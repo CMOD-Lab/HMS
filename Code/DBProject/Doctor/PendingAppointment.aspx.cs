@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DBProject.DAL;
 using System.Data;
+using System.Threading.Tasks;
 
 
 namespace doctor
@@ -14,15 +15,20 @@ namespace doctor
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-                loadgrid();   
+                RegisterAsyncTask(new PageAsyncTask(LoadGridAsync));
         }
 
+
+        public async Task LoadGridAsync()
+        {
+                await Task.Run(() => loadgrid());
+        }
 
         public void loadgrid()
         {
                 myDAL objDAL = new myDAL();
                 
-               int did = (int)Session["idoriginal"];
+               int did = SessionHelper.GetValue<int>(Session, "idoriginal");
 
                     DataTable DT = new DataTable();
 

@@ -18,7 +18,7 @@ namespace doctor
             myDAL objmyDAL = new myDAL();
             DataTable dt = new DataTable();
             int found;
-            int did = (int)Session["idoriginal"];
+            int did = SessionHelper.GetValue<int>(Session, "idoriginal");
          
             found = objmyDAL.docinfo_DAL(did, ref dt);
 

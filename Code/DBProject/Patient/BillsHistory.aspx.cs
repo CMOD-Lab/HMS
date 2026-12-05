@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DBProject.DAL;
 using System.Data;
+using System.Threading.Tasks;
 
 
 namespace DBProject
@@ -14,11 +15,16 @@ namespace DBProject
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            billHistory(sender, e);
+            RegisterAsyncTask(new PageAsyncTask(BillHistoryAsync));
         }
 
 
         //-----------------------Function1--------------------------//
+
+        private async Task BillHistoryAsync()
+        {
+            await Task.Run(() => billHistory(null, null));
+        }
 
         protected void billHistory(object sender, EventArgs e)
         {
@@ -27,7 +33,7 @@ namespace DBProject
             DataTable DT = new DataTable();
 
 
-            int id = (int)Session["idoriginal"];
+            int id = SessionHelper.GetValue<int>(Session, "idoriginal");
 
 
             int status = objmyDAl.getBillHistory(id, ref DT);

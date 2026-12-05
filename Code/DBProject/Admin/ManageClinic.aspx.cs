@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using DBProject.DAL;
 using System.Data;
+using System.Threading.Tasks;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -15,7 +16,7 @@ namespace DBProject
 		{
 			if (!IsPostBack)
 			{
-				LoadGrid("", "DOCTOR");
+				RegisterAsyncTask(new PageAsyncTask(() => LoadGridAsync("", "DOCTOR")));
 			}
 		}
 
@@ -23,6 +24,11 @@ namespace DBProject
 
 
 		/*THIS FUNTION WILL LOAD THE INFORMATION OF ALL DOCTORS AND BIND THEM TO THE GRID*/
+		protected async Task LoadGridAsync(string SearchQuery , string Category)
+		{
+			await Task.Run(() => LoadGrid(SearchQuery, Category));
+		}
+
 		protected void LoadGrid(string SearchQuery , string Category)
 		{
 			myDAL objmyDaL = new myDAL();

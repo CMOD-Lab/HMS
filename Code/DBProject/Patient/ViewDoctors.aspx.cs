@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DBProject.DAL;
 using System.Data;
+using System.Threading.Tasks;
 
 
 namespace DBProject
@@ -14,8 +15,8 @@ namespace DBProject
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            Session["dID"] = "";
-            deptDoctorInfo(sender, e);
+            SessionHelper.SetValue(Session, "dID", "");
+            RegisterAsyncTask(new PageAsyncTask(DeptDoctorInfoAsync));
         }
 
         //---------------Function Called whenever a Doctor is selected from the Grid View----//
@@ -27,7 +28,7 @@ namespace DBProject
 
                 string dID = TDoctorGrid.Rows[num].Cells[2].Text;
   
-                Session["dID"] = dID;
+                SessionHelper.SetValue(Session, "dID", dID);
 
                 Response.BufferOutput = true;
                 Response.Redirect("DoctorProfile.aspx");
@@ -40,13 +41,18 @@ namespace DBProject
 
         //-----------------------Function1--------------------------//
 
+        private async Task DeptDoctorInfoAsync()
+        {
+            await Task.Run(() => deptDoctorInfo(null, null));
+        }
+
         protected void deptDoctorInfo(object sender, EventArgs e)
         {
             myDAL objmyDAl = new myDAL();
 
             DataTable DT = new DataTable();
 
-            string deptName = (string) Session["deptOriginal"];
+            string deptName = SessionHelper.GetValue<string>(Session, "deptOriginal");
 
             int status = objmyDAl.getDeptDoctorInfo(deptName, ref DT);
 
@@ -58,7 +64,7 @@ namespace DBProject
 
             else
             {
-                TDoctor.Text = "Following are our Specialized Doctors of " + Session["deptOriginal"] + " Department:";
+                TDoctor.Text = "Following are our Specialized Doctors of " + SessionHelper.GetValue<string>(Session, "deptOriginal") + " Department:";
                 TDoctorGrid.DataSource = DT;
                 TDoctorGrid.DataBind();
             }

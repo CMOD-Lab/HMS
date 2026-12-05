@@ -25,7 +25,7 @@ namespace DBProject
         {
             myDAL objmyDAl = new myDAL();
 
-            int pid = (int)Session["idoriginal"];
+            int pid = SessionHelper.GetValue<int>(Session, "idoriginal");
 
             string dName = "";
             string timings = "";

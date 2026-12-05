@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DBProject.DAL;
 using System.Data;
+using System.Threading.Tasks;
 
 
 namespace DBProject
@@ -14,8 +15,8 @@ namespace DBProject
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            Session["freeSlot"] = "";
-            freeSlots(sender, e);
+            SessionHelper.SetValue(Session, "freeSlot", "");
+            RegisterAsyncTask(new PageAsyncTask(FreeSlotsAsync));
         }
 
 
@@ -30,7 +31,7 @@ namespace DBProject
 
                 string[] tokens = appointment.Split(':');
 
-                Session["freeSlot"] = tokens[0];
+                SessionHelper.SetValue(Session, "freeSlot", tokens[0]);
 
                 Response.BufferOutput = true;
                 Response.Redirect("AppointmentRequestSent.aspx");
@@ -42,6 +43,11 @@ namespace DBProject
 
         //-----------------------Function1--------------------------//
 
+        private async Task FreeSlotsAsync()
+        {
+            await Task.Run(() => freeSlots(null, null));
+        }
+
         protected void freeSlots(object sender, EventArgs e)
         {
             myDAL objmyDAl = new myDAL();
@@ -49,12 +55,12 @@ namespace DBProject
             DataTable DT = new DataTable();
 
 
-            string dID1 = (string)Session["dID"];
+            string dID1 = SessionHelper.GetValue<string>(Session, "dID");
 
             int dID = Convert.ToInt32(dID1);
 
 
-            int pID = (int)Session["idoriginal"];
+            int pID = SessionHelper.GetValue<int>(Session, "idoriginal");
 
             
             int status = objmyDAl.getFreeSlots(dID, pID, ref DT);

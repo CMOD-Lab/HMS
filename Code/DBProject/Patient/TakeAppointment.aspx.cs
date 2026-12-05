@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DBProject.DAL;
 using System.Data;
+using System.Threading.Tasks;
 
 
 namespace DBProject
@@ -14,9 +15,8 @@ namespace DBProject
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            Session["deptOriginal"] = "";
-            deptInfo(sender, e);
-
+            SessionHelper.SetValue(Session, "deptOriginal", "");
+            RegisterAsyncTask(new PageAsyncTask(DeptInfoAsync));
         }
 
         //---------------Function Called whenever a Department is selected from the Grid View----//
@@ -28,7 +28,7 @@ namespace DBProject
 
                 string deptName = TDeptGrid.Rows[num].Cells[2].Text;
 
-                Session["deptOriginal"] = deptName;
+                SessionHelper.SetValue(Session, "deptOriginal", deptName);
 
                 Response.BufferOutput = true;
                 Response.Redirect("ViewDoctors.aspx");
@@ -40,6 +40,11 @@ namespace DBProject
 
 
         //-----------------------Function1--------------------------//
+
+        private async Task DeptInfoAsync()
+        {
+            await Task.Run(() => deptInfo(null, null));
+        }
 
         protected void deptInfo(object sender, EventArgs e)
         {

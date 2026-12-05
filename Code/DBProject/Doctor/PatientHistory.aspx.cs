@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DBProject.DAL;
 using System.Data;
+using System.Threading.Tasks;
 
 
 namespace doctor
@@ -14,11 +15,18 @@ namespace doctor
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+                RegisterAsyncTask(new PageAsyncTask(LoadPatientHistoryAsync));
+        }
+
+        private async Task LoadPatientHistoryAsync()
+        {
+            await Task.Run(() =>
+            {
                 myDAL objmydal = new myDAL();
                 DataTable dt = new DataTable();
                 int found = 0;
 
-                int did = (int)Session["idoriginal"];
+                int did = SessionHelper.GetValue<int>(Session, "idoriginal");
 
                 found = objmydal.search_patient_DAL(did, ref dt);
                 if (found != 1)
@@ -28,6 +36,7 @@ namespace doctor
                     patientsgrid.DataSource = dt;
                     patientsgrid.DataBind();
                 }
+            });
         }
 
         
@@ -43,7 +52,7 @@ namespace doctor
                 //retrieve appointmentid  from that row (key-non editable)
                 int appointmentid = Convert.ToInt32(aId);
 
-                Session["appointid"] = appointmentid;
+                SessionHelper.SetValue(Session, "appointid", appointmentid);
                 Response.Redirect("Historyupdate.aspx");
             }
         }

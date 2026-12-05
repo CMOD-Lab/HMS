@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using DBProject.DAL;
 using System.Data;
+using System.Threading.Tasks;
 
 
 
@@ -15,11 +16,16 @@ namespace DBProject.Doctor
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            PatHistory(sender, e);
+            RegisterAsyncTask(new PageAsyncTask(PatHistoryAsync));
         }
 
 
         //-----------------------Function1--------------------------//
+
+        private async Task PatHistoryAsync()
+        {
+            await Task.Run(() => PatHistory(null, null));
+        }
 
         protected void PatHistory(object sender, EventArgs e)
         {
@@ -28,7 +34,7 @@ namespace DBProject.Doctor
             DataTable DT = new DataTable();
 
 
-            int id = (int)Session["idoriginal"];
+            int id = SessionHelper.GetValue<int>(Session, "idoriginal");
 
 
             int status = objmyDAl.getPHistory(id, ref DT);
