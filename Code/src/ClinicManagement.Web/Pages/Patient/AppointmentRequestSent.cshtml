@@ -1,0 +1,16 @@
+@page
+@model ClinicManagement.Web.Pages.Patient.AppointmentRequestSentModel
+@{
+    ViewData["Title"] = "Appointment Request Sent";
+}
+
+<div class="text-center py-5">
+    <div class="mb-4">
+        <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+    </div>
+    <h2 class="text-success">Appointment Request Sent!</h2>
+    <p class="lead">Your appointment request has been submitted successfully. Please wait for the doctor's approval.</p>
+    <a asp-page="/Patient/PatientHome" class="btn btn-primary mt-3">
+        <i class="fas fa-home me-2"></i>Back to Home
+    </a>
+</div>

@@ -1,0 +1,55 @@
+@page "{doctorId:int}"
+@model ClinicManagement.Web.Pages.Patient.DoctorProfileModel
+@{
+    ViewData["Title"] = "Doctor Profile";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user-md me-2"></i>Doctor Profile</h2>
+    <div>
+        @if (Model.Doctor != null)
+        {
+            <a asp-page="/Patient/TakeAppointment"
+               asp-route-doctorId="@Model.Doctor.DoctorId"
+               class="btn btn-success me-2">
+                <i class="fas fa-calendar-plus me-1"></i>Take Appointment
+            </a>
+        }
+        <a asp-page="/Patient/ViewDoctors" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back
+        </a>
+    </div>
+</div>
+
+@if (Model.Doctor != null)
+{
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <table class="table table-borderless">
+                        <tr><th>Name:</th><td>@Model.Doctor.Name</td></tr>
+                        <tr><th>Phone:</th><td>@Model.Doctor.Phone</td></tr>
+                        <tr><th>Gender:</th><td>@(Model.Doctor.Gender == "M" ? "Male" : "Female")</td></tr>
+                        <tr><th>Age:</th><td>@Model.Doctor.Age years</td></tr>
+                        <tr><th>Department:</th><td>@Model.Doctor.DepartmentName</td></tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <table class="table table-borderless">
+                        <tr><th>Qualification:</th><td>@Model.Doctor.Qualification</td></tr>
+                        <tr><th>Specialization:</th><td>@Model.Doctor.Specialization</td></tr>
+                        <tr><th>Work Experience:</th><td>@Model.Doctor.WorkExperience years</td></tr>
+                        <tr><th>Charges Per Visit:</th><td>$@Model.Doctor.ChargesPerVisit</td></tr>
+                        <tr><th>Repute Index:</th><td>@Model.Doctor.ReputeIndex.ToString("F2")</td></tr>
+                        <tr><th>Patients Treated:</th><td>@Model.Doctor.PatientsTreated</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Doctor not found.</div>
+}

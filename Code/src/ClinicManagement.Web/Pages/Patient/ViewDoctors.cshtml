@@ -1,0 +1,63 @@
+@page
+@model ClinicManagement.Web.Pages.Patient.ViewDoctorsModel
+@{
+    ViewData["Title"] = "View Doctors";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user-md me-2"></i>View Doctors</h2>
+    <a asp-page="/Patient/PatientHome" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form method="get" class="mb-3">
+            <div class="input-group">
+                <select class="form-select" name="department">
+                    <option value="">All Departments</option>
+                    @foreach (var dept in Model.Departments)
+                    {
+                        <option value="@dept.DeptName" selected="@(Model.SelectedDepartment == dept.DeptName)">
+                            @dept.DeptName
+                        </option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-filter me-1"></i>Filter
+                </button>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var doctor in Model.Doctors)
+                    {
+                        <tr>
+                            <td>@doctor.DoctorId</td>
+                            <td>@doctor.Name</td>
+                            <td>@doctor.DepartmentName</td>
+                            <td>
+                                <a asp-page="/Patient/DoctorProfile"
+                                   asp-route-doctorId="@doctor.DoctorId"
+                                   class="btn btn-info btn-sm">
+                                    <i class="fas fa-eye me-1"></i>View Profile
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

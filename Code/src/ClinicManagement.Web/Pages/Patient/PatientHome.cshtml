@@ -1,0 +1,73 @@
+@page
+@model ClinicManagement.Web.Pages.Patient.PatientHomeModel
+@{
+    ViewData["Title"] = "Patient Home";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-home me-2"></i>Patient Dashboard</h2>
+    <div>
+        <a asp-page="/Patient/ViewDoctors" class="btn btn-outline-primary me-2">
+            <i class="fas fa-user-md me-1"></i>View Doctors
+        </a>
+        <a asp-page="/Patient/CurrentAppointment" class="btn btn-outline-success me-2">
+            <i class="fas fa-calendar-check me-1"></i>Current Appointment
+        </a>
+        <a asp-page="/Patient/BillsHistory" class="btn btn-outline-info me-2">
+            <i class="fas fa-file-invoice-dollar me-1"></i>Bills
+        </a>
+        <a asp-page="/Patient/TreatmentHistory" class="btn btn-outline-warning me-2">
+            <i class="fas fa-history me-1"></i>Treatment History
+        </a>
+        <a asp-page="/Patient/PatientNotifications" class="btn btn-outline-secondary">
+            <i class="fas fa-bell me-1"></i>Notifications
+        </a>
+    </div>
+</div>
+
+@if (Model.Patient != null)
+{
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-user me-2"></i>Patient Information</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="40%">Name:</th>
+                            <td>@Model.Patient.Name</td>
+                        </tr>
+                        <tr>
+                            <th>Phone:</th>
+                            <td>@Model.Patient.Phone</td>
+                        </tr>
+                        <tr>
+                            <th>Birth Date:</th>
+                            <td>@Model.Patient.BirthDate</td>
+                        </tr>
+                        <tr>
+                            <th>Age:</th>
+                            <td>@Model.Patient.Age years</td>
+                        </tr>
+                        <tr>
+                            <th>Address:</th>
+                            <td>@Model.Patient.Address</td>
+                        </tr>
+                        <tr>
+                            <th>Gender:</th>
+                            <td>@(Model.Patient.Gender == "M" ? "Male" : "Female")</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle me-2"></i>Unable to load patient information.
+    </div>
+}

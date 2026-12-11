@@ -1,0 +1,34 @@
+@page
+@model ClinicManagement.Web.Pages.Patient.CurrentAppointmentModel
+@{
+    ViewData["Title"] = "Current Appointment";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-calendar-check me-2"></i>Current Appointment</h2>
+    <a asp-page="/Patient/PatientHome" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back
+    </a>
+</div>
+
+@if (Model.CurrentAppointment != null)
+{
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Today's Appointment</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-borderless">
+                <tr><th>Doctor:</th><td>@Model.CurrentAppointment.DoctorName</td></tr>
+                <tr><th>Date & Time:</th><td>@Model.CurrentAppointment.Timings</td></tr>
+                <tr><th>Status:</th><td>@Model.CurrentAppointment.AppointmentStatus</td></tr>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i>No current appointment for today.
+    </div>
+}

@@ -1,0 +1,55 @@
+@page
+@model ClinicManagement.Web.Pages.Patient.BillsHistoryModel
+@{
+    ViewData["Title"] = "Bills History";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-file-invoice-dollar me-2"></i>Bills History</h2>
+    <a asp-page="/Patient/PatientHome" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back
+    </a>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        @if (Model.Bills.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var bill in Model.Bills)
+                        {
+                            <tr>
+                                <td>@bill.AppointId</td>
+                                <td>@bill.DoctorName</td>
+                                <td>@bill.Timings</td>
+                                <td>$@bill.BillAmount?.ToString("N2")</td>
+                                <td>
+                                    <span class="badge @(bill.BillStatus?.ToString() == "Paid" ? "bg-success" : "bg-warning")">
+                                        @bill.BillStatus
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>No billing history found.
+            </div>
+        }
+    </div>
+</div>

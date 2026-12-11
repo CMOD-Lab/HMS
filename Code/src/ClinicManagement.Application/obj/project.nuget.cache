@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "dgSpecHash": "mbcv2D5Gb04=",
+  "success": true,
+  "projectFilePath": "/modernize-data/studio-data/TNT1001/APP289685/transformed-code/119/studio-workspace/Full Stack/Code/src/ClinicManagement.Application/ClinicManagement.Application.csproj",
+  "expectedPackageFiles": [
+    "/app/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
+    "/app/.nuget/packages/fluentvalidation/11.9.0/fluentvalidation.11.9.0.nupkg.sha512",
+    "/app/.nuget/packages/microsoft.csharp/4.7.0/microsoft.csharp.4.7.0.nupkg.sha512",
+    "/app/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/8.0.0/microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+    "/app/.nuget/packages/microsoft.extensions.logging.abstractions/8.0.0/microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
+    "/app/.nuget/packages/microsoft.netcore.app.ref/8.0.32/microsoft.netcore.app.ref.8.0.32.nupkg.sha512",
+    "/app/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.32/microsoft.aspnetcore.app.ref.8.0.32.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 12.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-6vhm-j9h7-f9gh",
+      "projectPath": "/modernize-data/studio-data/TNT1001/APP289685/transformed-code/119/studio-workspace/Full Stack/Code/src/ClinicManagement.Application/ClinicManagement.Application.csproj",
+      "warningLevel": 1,
+      "filePath": "/modernize-data/studio-data/TNT1001/APP289685/transformed-code/119/studio-workspace/Full Stack/Code/src/ClinicManagement.Application/ClinicManagement.Application.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 12.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-gpwp-5797-mjff",
+      "projectPath": "/modernize-data/studio-data/TNT1001/APP289685/transformed-code/119/studio-workspace/Full Stack/Code/src/ClinicManagement.Application/ClinicManagement.Application.csproj",
+      "warningLevel": 1,
+      "filePath": "/modernize-data/studio-data/TNT1001/APP289685/transformed-code/119/studio-workspace/Full Stack/Code/src/ClinicManagement.Application/ClinicManagement.Application.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 12.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-rvv3-g6hj-g44x",
+      "projectPath": "/modernize-data/studio-data/TNT1001/APP289685/transformed-code/119/studio-workspace/Full Stack/Code/src/ClinicManagement.Application/ClinicManagement.Application.csproj",
+      "warningLevel": 1,
+      "filePath": "/modernize-data/studio-data/TNT1001/APP289685/transformed-code/119/studio-workspace/Full Stack/Code/src/ClinicManagement.Application/ClinicManagement.Application.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}
