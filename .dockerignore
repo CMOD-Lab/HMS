@@ -1,0 +1,12 @@
+# Build artifacts and IDE files (kept out of the build context; they are never
+# copied into the image anyway).
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/*.user
+**/*.suo
+**/*.md
+**/launchSettings.json
+.git/
+.DS_Store

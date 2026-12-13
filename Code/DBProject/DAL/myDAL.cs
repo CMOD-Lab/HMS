@@ -13,9 +13,44 @@ namespace DBProject.DAL
 	//Database Layer of 3 tier architecture
 	public class myDAL
     {
-		//connection string of the server database
-        private static readonly string connString =
-            System.Configuration.ConfigurationManager.ConnectionStrings["sqlCon1"].ConnectionString;
+		//connection string of the server database.
+	//Read from the environment (DB_CONNECTION_STRING, injected at runtime by the
+	//platform from the secret store) first; fall back to the sqlCon1 entry of
+	//Web.config for local development. Fail with a clear message when neither
+	//is available.
+        private static readonly string connString = ReadConnectionString();
+
+        private static string ReadConnectionString()
+        {
+            string fromEnvironment = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING");
+            if (!string.IsNullOrWhiteSpace(fromEnvironment))
+            {
+                return fromEnvironment;
+            }
+
+            string fromConfig = null;
+            try
+            {
+                if (System.Configuration.ConfigurationManager.ConnectionStrings["sqlCon1"] != null)
+                {
+                    fromConfig = System.Configuration.ConfigurationManager.ConnectionStrings["sqlCon1"].ConnectionString;
+                }
+            }
+            catch
+            {
+                fromConfig = null;
+            }
+
+            if (string.IsNullOrWhiteSpace(fromConfig))
+            {
+                throw new InvalidOperationException(
+                    "Database connection string is not configured. " +
+                    "Set the DB_CONNECTION_STRING environment variable (injected from the secret store) " +
+                    "or the sqlCon1 connection string in Web.config.");
+            }
+
+            return fromConfig;
+        }
 
 
 

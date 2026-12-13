@@ -1,0 +1,20 @@
+# Local compose for the HMS_Container application.
+# NOTE: this application is a .NET Framework (ASP.NET Web Forms) Windows
+# container. Compose on a Linux-only host cannot run it - use a Windows host
+# with Docker Desktop - and the file's port mapping (80) matches the IIS
+# port inside the image.
+# The application stores no local state: the database (SQL Server) and
+# Redis are external services reached through environment variables, so no
+# volumes are mounted for data. If you later add a local state directory,
+# mount it here (e.g. a named volume at /inetpub/wwwroot/logs).
+services:
+  hms-container:
+    image: hms-container:latest
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      DB_CONNECTION_STRING: ${DB_CONNECTION_STRING:?set DB_CONNECTION_STRING}
+      REDIS_CONNECTION_STRING: ${REDIS_CONNECTION_STRING:?set REDIS_CONNECTION_STRING}
+    restart: unless-stopped
